@@ -20,7 +20,7 @@ import requests
 from bs4 import BeautifulSoup
 
 # ----------------------------- REGLAGES -----------------------------
-MAX_LISTINGS = 3000      # <<< 30 pour tester, puis 3000
+MAX_LISTINGS = 3000     
 START_PAGE = 1
 MAX_PAGES = 400
 DELAY = 2              # secondes entre deux requetes (ne pas descendre sous 1)
