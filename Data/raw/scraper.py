@@ -177,10 +177,10 @@ def parse_listing(url, html):
     return row
 
 
-def fetch(url, tries=3):
+def fetch(url, tries=3, allow_redirects=True):
     for attempt in range(1, tries + 1):
         try:
-            r = session.get(url, timeout=30)
+            r = session.get(url, timeout=30, allow_redirects=allow_redirects)
         except requests.RequestException as e:
             wait = 5 * attempt
             print(f"   erreur reseau ({e.__class__.__name__}), pause {wait}s")
@@ -197,6 +197,8 @@ def fetch(url, tries=3):
         if r.status_code == 403:
             raise Blocked(url)
         if r.status_code == 404:
+            return None
+        if 300 <= r.status_code < 400 and not allow_redirects:
             return None
         print(f"   statut {r.status_code}, nouvel essai")
         time.sleep(5)

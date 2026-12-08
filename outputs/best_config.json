@@ -1,0 +1,13 @@
+{
+  "recipe": {
+    "equip": "A_none",
+    "variant": "target_enc",
+    "cats": "lean",
+    "imputer": "iterative"
+  },
+  "top_algorithms": [
+    "Poly(2) + Ridge",
+    "XGBoost"
+  ],
+  "random_state": 42
+}

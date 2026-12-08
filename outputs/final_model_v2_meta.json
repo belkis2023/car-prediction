@@ -1,0 +1,62 @@
+{
+  "final_model": "Blend: XGBoost (tuned) + CatBoost + Poly(2)+Ridge, geometric mean, trained on log(price)",
+  "library_file_needed": "car_price_lib.py (must be importable by the app)",
+  "input_columns_needed": [
+    "car_age",
+    "mileage_km",
+    "mileage_log",
+    "km_per_year",
+    "previous_owners",
+    "seats",
+    "doors",
+    "is_recent",
+    "is_old",
+    "is_electric_or_hybrid",
+    "is_premium",
+    "engine_cc_missing",
+    "power_hp_missing",
+    "power_hp",
+    "engine_cc",
+    "power_cv",
+    "brand",
+    "fuel_group",
+    "gearbox",
+    "body_type",
+    "transmission",
+    "brand_origin",
+    "brand_model"
+  ],
+  "test_metrics_train_only_fit": {
+    "MAE": 11622.646,
+    "RMSE": 22555.958,
+    "R2": 0.875,
+    "MAPE_%": 11.854,
+    "median_err_%": 9.113,
+    "within_10%": 54.121,
+    "within_20%": 86.538
+  },
+  "cv_note": "see Step 7 table; differences vs the old model on the test set are within noise (bootstrap CI contains 0)",
+  "interval_log_quantiles": {
+    "80%": [
+      -0.18725967481126668,
+      0.19244228444039463
+    ],
+    "90%": [
+      -0.2672777295037829,
+      0.26163761552762155
+    ]
+  },
+  "n_train_for_final_fit": 1816,
+  "price_range_tnd": [
+    13500.0,
+    470000.0
+  ],
+  "known_weak_segments": [
+    "electric (very few examples)",
+    "power_hp missing",
+    "cars >= 16 years old",
+    "price < 30k",
+    "rare models"
+  ],
+  "saved_on": "2026-12-08"
+}
